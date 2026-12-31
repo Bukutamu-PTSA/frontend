@@ -1,12 +1,18 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Search, Download, FileText, Eye, Trash2, Loader2 } from "lucide-react";
+import { Search, Download, FileText, FileSpreadsheet, Eye, Trash2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { confirmDialog } from "@/components/confirm-dialog";
+import { ExportPeriodDialog } from "@/components/export-period-dialog";
 import { pageWindow } from "@/lib/pagination";
 import { jenisPengaduanLabel } from "@/lib/complaint";
-import { API_BASE_URL as COMPLAINTS_API_URL, apiUrl } from "@/lib/api";
+import type { ExportRequest } from "@/lib/export-period";
+import {
+  API_BASE_URL as COMPLAINTS_API_URL,
+  apiUrl,
+  authHeaders as buildAuthHeaders,
+} from "@/lib/api";
 import { isSuperAdmin } from "@/lib/auth";
 import { SUCCESS_MESSAGES, ERROR_MESSAGES, CONFIRM_MESSAGES, PAGE_TITLES } from "@/config/app";
 
@@ -56,6 +62,9 @@ const MONTH_MAP: Record<string, number> = {
   Desember: 12,
 };
 
+/** Tahun yang bisa dipilih di dialog Export Excel. */
+const EXPORT_YEARS = YEAR_OPTIONS.filter((y) => y !== "Semua Tahun").map(Number);
+
 function formatDateIndo(dateStr: string | null | undefined): string {
   if (!dateStr) return "-";
   try {
@@ -92,6 +101,7 @@ function ReportPengaduanPage() {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [canDelete, setCanDelete] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const itemsPerPage = 10;
 
   // Ringkasan skala usaha langsung dari backend (hemat: cukup angka count,
@@ -228,6 +238,41 @@ function ReportPengaduanPage() {
     setYear("2026");
     setAppliedFilters({ month: "Semua Bulan", year: "2026" });
     setCurrentPage(1);
+  };
+
+  // Export Excel per periode (harian / bulanan / triwulan / tahunan).
+  // File .xlsx dibuat backend (GET /v1/reports/export/excel); backend
+  // mengembalikan 404 bila tidak ada pengaduan pada periode tersebut.
+  const handleExportExcel = async (request: ExportRequest) => {
+    const params = new URLSearchParams(request.params);
+
+    try {
+      const res = await fetch(apiUrl(`v1/reports/export/excel?${params.toString()}`), {
+        headers: buildAuthHeaders(),
+      });
+
+      if (res.status === 404) {
+        toast.info(ERROR_MESSAGES.excelExportEmpty);
+        return;
+      }
+      if (!res.ok) throw new Error(`Gagal mengekspor Excel (HTTP ${res.status}).`);
+
+      const blob = await res.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      a.download = `Report_Pengaduan_${request.fileSuffix}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(downloadUrl);
+
+      toast.success(SUCCESS_MESSAGES.excelExported);
+      setExportOpen(false);
+    } catch (err) {
+      console.error("Gagal export Excel report pengaduan:", err);
+      toast.error(ERROR_MESSAGES.excelExportFailed);
+    }
   };
 
   // 5. Hapus Pengaduan
@@ -403,8 +448,26 @@ function ReportPengaduanPage() {
             >
               Reset
             </button>
+
+            {/* Export Excel Button */}
+            <button
+              type="button"
+              onClick={() => setExportOpen(true)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#007A64] px-4 py-2 text-[11px] font-semibold text-white hover:bg-[#00654F] transition-colors cursor-pointer"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5" />
+              Export Excel
+            </button>
           </div>
         </div>
+
+        <ExportPeriodDialog
+          open={exportOpen}
+          onOpenChange={setExportOpen}
+          years={EXPORT_YEARS}
+          onExport={handleExportExcel}
+          title="Export Excel Report Pengaduan"
+        />
 
         {/* ================= STAT SKALA USAHA ================= */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -170,19 +170,10 @@ function Index() {
 
           <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             <div className="md:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-gray-300 px-3.5 py-1.5 text-xs font-semibold text-[#032749] shadow-sm">
-                <BadgeCheck className="size-4 text-blue-600 fill-blue-600 text-white" />
-                <span>Pelayanan Terpadu Satu Atap</span>
-              </div>
-
               <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#032749] leading-tight">
-                Sistem Pengaduan Tenaga Kerja
+                <span className="block">Pelayanan Terpadu</span>
+                <span className="block">Satu Atap</span>
               </h1>
-
-              <p className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-xl">
-                Platform resmi untuk melaporkan pelanggaran norma kerja, perselisihan hubungan
-                industrial, dan masalah ketenagakerjaan lainnya secara aman dan terpantau.
-              </p>
 
               <div>
                 <Button
@@ -191,7 +182,7 @@ function Index() {
                   className="bg-[#032749] hover:bg-blue-950 text-white font-semibold rounded-lg px-6 py-3.5 shadow-md flex items-center gap-2.5 transition-all"
                 >
                   <FileText className="size-4" />
-                  Formulir Pengaduan
+                  Formulir Buku Tamu
                 </Button>
               </div>
             </div>

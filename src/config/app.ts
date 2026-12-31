@@ -1,6 +1,6 @@
 import type { NavLink, SocialLink, Step, RatingOption, CategoryConfig } from "@/types/config";
 
-export const APP_NAME = import.meta.env["VITE_APP_NAME"] || "Sistem Pengaduan Tenaga Kerja";
+export const APP_NAME = import.meta.env["VITE_APP_NAME"] || "Pelayanan Terpadu Satu Atap";
 export const APP_SHORT_NAME = import.meta.env["VITE_APP_SHORT_NAME"] || "PTSA Kemnaker";
 export const ORGANIZATION_NAME =
   import.meta.env["VITE_ORGANIZATION_NAME"] || "Kementerian Ketenagakerjaan RI";
@@ -100,7 +100,7 @@ export const HERO_STEPS: Step[] = [
     body: "Kumpulkan dokumen pendukung seperti slip gaji, kontrak kerja, atau bukti komunikasi yang relevan dengan aduan Anda.",
   },
   {
-    title: "Isi Formulir Pengaduan",
+    title: "Isi Formulir Buku Tamu",
     body: "Lengkapi formulir secara online dengan detail kronologi kejadian secara jelas dan faktual pada portal ini.",
   },
 ];
@@ -221,6 +221,7 @@ export const SUCCESS_MESSAGES = {
   jenisPengaduanDeleted: "Jenis pengaduan berhasil dihapus.",
   complaintDeleted: "Aduan berhasil dihapus.",
   allNotifRead: "Semua notifikasi ditandai sudah dibaca.",
+  excelExported: "File Excel berhasil diunduh.",
 };
 
 export const ERROR_MESSAGES = {
@@ -243,6 +244,8 @@ export const ERROR_MESSAGES = {
   complaintDeleteError: "Terjadi kesalahan saat menghapus aduan.",
   pdfExportFailed: "Terjadi kesalahan saat mengunduh PDF.",
   pdfComplaintExportFailed: "Terjadi kesalahan saat mengunduh PDF pengaduan.",
+  excelExportFailed: "Gagal mengekspor data ke Excel. Silakan coba lagi.",
+  excelExportEmpty: "Tidak ada data pada periode yang dipilih.",
 };
 
 export const CONFIRM_MESSAGES = {
@@ -257,7 +260,7 @@ export const CONFIRM_MESSAGES = {
 
 export const PAGE_TITLES = {
   home: `${APP_NAME} | Kemnaker RI`,
-  pengaduan: `Formulir Pengaduan - ${ORGANIZATION_NAME_SHORT}`,
+  pengaduan: `Formulir Buku Tamu - ${ORGANIZATION_NAME_SHORT}`,
   survei: `Form Survei Layanan PTSA | Kemnaker RI`,
   login: `Login - ${ORGANIZATION_NAME_SHORT}`,
   buktiPendukung: `Detail Aduan & Bukti Pendukung - ${ORGANIZATION_NAME_SHORT}`,
@@ -282,7 +285,7 @@ export const PAGE_TITLES = {
 
 export const PAGE_DESCRIPTIONS = {
   home: "Portal resmi pelaporan pelanggaran norma kerja, perselisihan hubungan industrial, dan masalah ketenagakerjaan secara aman dan terpantau.",
-  pengaduan: "Formulir pengaduan pelanggaran norma kerja dan masalah ketenagakerjaan.",
+  pengaduan: "Formulir buku tamu Pelayanan Terpadu Satu Atap (PTSA) Kementerian Ketenagakerjaan.",
   survei:
     "Form survei kepuasan layanan Pelayanan Terpadu Satu Atap (PTSA) Kementerian Ketenagakerjaan.",
 };

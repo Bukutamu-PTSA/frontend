@@ -9,7 +9,7 @@ services:
         # Kosong = panggil backend lewat origin yang sama (/api), diteruskan
         # Caddy ke BACKEND_URL. Ini mencegah mixed content di halaman HTTPS.
         VITE_API_HOST: ""
-        VITE_APP_NAME: "Sistem Pengaduan Tenaga Kerja"
+        VITE_APP_NAME: "Pelayanan Terpadu Satu Atap"
         VITE_APP_SHORT_NAME: "PTSA Kemnaker"
         VITE_ORGANIZATION_NAME: "Kementerian Ketenagakerjaan RI"
         VITE_ORGANIZATION_NAME_SHORT: "Kementerian Ketenagakerjaan"
