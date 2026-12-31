@@ -525,7 +525,7 @@ function FormulirPengaduanPage() {
       {/* Form Container */}
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <div className="mb-6">
-          <h1 className="text-[22px] font-bold text-gray-900 tracking-tight">Formulir Pengaduan</h1>
+          <h1 className="text-[22px] font-bold text-gray-900 tracking-tight">Formulir Buku Tamu</h1>
           <p className="mt-1 text-[12px] text-gray-500">
             Mohon lengkapi data diri dan informasi perusahaan Anda dengan akurat untuk memproses
             laporan ini.
